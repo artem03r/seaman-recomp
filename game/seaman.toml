@@ -1,0 +1,79 @@
+# Seaman (USA), MK-51048 V1.001 -- dreamcomp game config.
+# Format: dreamcomp/engine/docs/game-config.md. Measured on the owner's disc; never commit disc data.
+
+[game]
+id = "seaman"
+title = "Seaman"
+region = "USA"
+product = "MK-51048"
+
+[disc]
+sha1_1st_read = "ce26273da7a29fc5e7b4612c8f289218a54e5a6e"   # 2,525,088 bytes (USA V1.001)
+
+[binary]
+path = "extracted/fs/1ST_READ.BIN"   # written by dreamcomp/tools/dc.py setup, git-ignored
+load_address = 0x8C010000
+link_address = 0x0C010000
+entry = 0x8C010000
+
+# Katana exception/interrupt vector stubs copied below 0x8C010000 at boot
+[[relocations]]  # VBR+0x000 general exception stub
+source = 0x0C1FB098
+size = 0x34
+dest = 0x8C000000
+
+[[relocations]]  # VBR+0x100 reset/vector stub
+source = 0x0C1FB004
+size = 0x3C
+dest = 0x8C000100
+
+[[relocations]]  # VBR+0x400 TLB/cache stub
+source = 0x0C1FB004
+size = 0x3C
+dest = 0x8C000400
+
+[[relocations]]  # VBR+0x600 interrupt entry stub
+source = 0x0C1FB03C
+size = 0x60
+dest = 0x8C000600
+
+[[relocations]]  # RAM 0x8C00F3FC stub copied from tail of 1ST_READ.BIN
+source = 0x0C278598
+size = 0x30
+dest = 0x8C00F3FC
+
+[functions]
+# Static constructor / indirect call targets reached via 0x0C0100C2
+extra = [
+  0x0C039124,
+  0x0C05D2BC,
+  0x0C06D8E4,
+  0x0C084BCC,
+  0x0C08894C,
+  0x0C08D380,
+  0x0C09B210,
+  0x0C09D718,
+  0x0C09F060,
+  0x0C0A5C90,
+  0x0C0AF3C4,
+  0x0C0C4644,
+  0x0C0CFBCC,
+  0x0C0E8F54,
+  0x0C0E99E4,
+  0x0C0F74A4,
+  # Reached during Vivarium/ADX logo & WARNING_NOMIC boot (round 2)
+  0x0C02203E,
+  0x0C1FCBE2,
+  0x0C1FCBEC,
+  # Reached with Microphone active (round 3; 0x0C26C964 is syRtc days-per-month table, not code)
+  0x0C01E91E,
+  # Reached inside live 3D aquarium tank (round 4)
+  0x0C0ACAEC,
+  0x0C0ACB0C,
+  0x0C0AD354,
+]
+
+# Metrowerks CodeWarrior __ptmf_scall (0x8C0101BC..0x8C0101D2) has literal 0x0000 in the
+# delay slot of `jmp @r3` (0x8C0101D0).
+[hooks]
+"0x8C0101BC" = "ptmf_scall@entry"

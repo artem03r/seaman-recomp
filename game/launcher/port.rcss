@@ -1,0 +1,352 @@
+/* Seaman: Recompiled — abyssal obsidian-teal aquarium glass, bioluminescent cyan & vivarium lamp amber theme.
+   Linked after dreamcomp.rcss by MenuUi::load() when present in LAUNCHER_DIR.
+   RmlUi RCSS rules: dp units, 0..255 alpha in rgba(), no unsupported CSS3 properties. */
+
+body {
+	color: #e8f3f4;
+	background-color: #050d12;
+}
+body.ingame {
+	background-color: transparent;
+}
+
+/* ---- dark base beneath full-bleed cover art -------------------------------------------------- */
+.b0, .b1, .b2, .b3, .b4, .b5, .b6, .b7 {
+	background-color: transparent;
+}
+
+/* ---- full-bleed 16:9 key art (overrides dreamcomp.rcss #art box) ----------------------------- */
+#art {
+	position: absolute;
+	left: 0;
+	right: auto;
+	top: 0;
+	width: 100%;
+	height: 100%;
+}
+
+/* ---- launcher typography & focus states ------------------------------------------------------ */
+#launcher {
+	top: 12%;
+}
+#l-title {
+	color: #e8f3f4;
+	letter-spacing: 5dp;
+}
+#l-sub {
+	color: #e8a44a;
+	letter-spacing: 4dp;
+}
+#lmenu {
+	margin-top: 62dp;
+}
+.litem {
+	width: 340dp;
+	margin: 0 auto;
+	border-radius: 6dp;
+	color: #b7d0d4;
+}
+.litem:hover {
+	color: #ffffff;
+}
+.litem:focus {
+	color: #ffffff;
+	background-color: rgba(45, 226, 197, 50);
+}
+#l-disc {
+	color: #8eb0b5;
+}
+#l-disc.ok {
+	color: #2de2c5;
+}
+#l-disc.bad {
+	color: #e05858;
+}
+#l-change {
+	color: #8eb0b5;
+}
+#l-change:hover, #l-change:focus {
+	color: #6ef7df;
+}
+#version {
+	color: #8eb0b5;
+}
+#l-hints {
+	color: #8eb0b5;
+}
+
+/* ---- settings panel (pre-game & in-game overlay) --------------------------------------------- */
+#shade {
+	background-color: rgba(3, 9, 13, 158);
+}
+body.ingame #shade {
+	background-color: rgba(3, 9, 13, 72);
+}
+#panel {
+	background-color: rgba(5, 13, 18, 246);
+	border: 1dp #163644;
+}
+body.ingame #panel {
+	background-color: rgba(8, 22, 30, 234);
+}
+#ptabs {
+	border-bottom: 1dp #14313e;
+}
+#pdesc {
+	border-left: 1dp #14313e;
+}
+#pfoot {
+	border-top: 1dp #14313e;
+}
+.ptab {
+	color: #7ea3aa;
+}
+.ptab:hover {
+	color: #e8f3f4;
+}
+.ptab.active {
+	color: #ffffff;
+	border-bottom-color: #2de2c5;
+}
+.ptab:focus {
+	color: #ffffff;
+	background-color: rgba(45, 226, 197, 30);
+}
+.pclose {
+	color: #b7d0d4;
+}
+.pclose:hover, .pclose:focus {
+	background-color: rgba(45, 226, 197, 42);
+	color: #ffffff;
+}
+.pquit {
+	color: #ee8989;
+	border: 2dp #4a2026;
+}
+.pquit:hover {
+	background-color: rgba(224, 88, 88, 32);
+}
+.pquit:focus {
+	border-color: #e05858;
+	background-color: rgba(224, 88, 88, 54);
+	color: #ffffff;
+}
+
+.prow:hover, .prow.focusable:hover {
+	background-color: rgba(110, 247, 223, 12);
+}
+.prow:focus, .prow.focusable:focus {
+	background-color: rgba(45, 226, 197, 26);
+	border-left-color: #2de2c5;
+}
+.plabel {
+	color: #d6eaed;
+}
+.prow.pending .plabel,
+.orow.pending .oname,
+#pending,
+#pdesc-note {
+	color: #6ef7df;
+}
+.prow.pending .pend,
+.orow.pending .pend {
+	background-color: #2de2c5;
+}
+.prow.dim .plabel {
+	color: #4f6f76;
+}
+.prow:focus .chev {
+	color: #2de2c5;
+}
+.psection {
+	color: #e8a44a;
+}
+.pnote {
+	color: #8eb0b5;
+}
+.pad-player {
+	background-color: #0d212b;
+	color: #2de2c5;
+}
+.badge {
+	background-color: #102630;
+	color: #b7d0d4;
+}
+
+.switch {
+	background-color: #142a34;
+}
+.switch .knob {
+	background-color: #7ea3aa;
+}
+.switch.on {
+	background-color: #2de2c5;
+}
+.switch.on .knob {
+	background-color: #050d12;
+}
+.track {
+	background-color: #142a34;
+}
+.fill {
+	background-color: #2de2c5;
+}
+.inline-button {
+	background-color: #102630;
+	color: #e8f3f4;
+}
+.prow:focus .inline-button {
+	background-color: #2de2c5;
+	color: #050d12;
+}
+.mini {
+	color: #7ea3aa;
+}
+.mini:focus {
+	background-color: rgba(45, 226, 197, 30);
+	color: #6ef7df;
+}
+.mini.off {
+	color: #1a3542;
+}
+
+.button {
+	color: #e8f3f4;
+	border-color: #1d4454;
+}
+.button:hover {
+	background-color: rgba(110, 247, 223, 14);
+}
+.button:focus {
+	border-color: #2de2c5;
+	background-color: rgba(45, 226, 197, 32);
+	color: #ffffff;
+}
+.button.attention {
+	border-color: #2de2c5;
+	color: #6ef7df;
+}
+.button.secondary {
+	border-color: rgba(232, 164, 74, 204);
+	background-color: rgba(232, 164, 74, 18);
+	color: #f4c178;
+}
+.button.secondary:hover, .button.secondary:focus {
+	border-color: #e8a44a;
+	background-color: rgba(232, 164, 74, 68);
+	color: #ffffff;
+}
+.button.warning {
+	border-color: rgba(244, 193, 120, 210);
+	background-color: rgba(232, 164, 74, 24);
+	color: #f4c178;
+}
+.button.warning:hover, .button.warning:focus {
+	border-color: #f4c178;
+	background-color: rgba(232, 164, 74, 76);
+	color: #ffffff;
+}
+.button.danger {
+	border-color: #4a2026;
+	color: #ee8989;
+}
+.button.danger:focus {
+	border-color: #e05858;
+	background-color: rgba(224, 88, 88, 48);
+	color: #ffffff;
+}
+
+/* ---- option radio rows & controls ------------------------------------------------------------ */
+.oname {
+	color: #d6eaed;
+}
+.opt {
+	color: rgba(232, 243, 244, 150);
+}
+.opt:hover {
+	color: rgba(232, 243, 244, 210);
+}
+.opt.sel {
+	color: #ffffff;
+	border-bottom-color: #e8a44a;
+}
+.opt:focus {
+	color: #ffffff;
+	border-bottom-color: #2de2c5;
+}
+.opt.sel:focus {
+	border-bottom-color: #f4c178;
+}
+.clabel {
+	color: #d6eaed;
+}
+.ctitle {
+	color: #e8f3f4;
+}
+.ctitle.rec {
+	color: #f07676;
+}
+.cslot {
+	border: 1dp rgba(45, 226, 197, 28);
+	background-color: rgba(8, 22, 30, 180);
+	color: #c8dfe3;
+}
+.cslot:hover {
+	border-color: rgba(110, 247, 223, 180);
+	background-color: rgba(45, 226, 197, 24);
+	color: #ffffff;
+}
+.cslot:focus {
+	border-color: #2de2c5;
+	background-color: rgba(45, 226, 197, 30);
+	color: #ffffff;
+}
+.cslot.rec {
+	border-color: #e05858;
+}
+.brec {
+	background-color: #e05858;
+}
+.ctrash {
+	border: 1dp rgba(224, 88, 88, 204);
+	background-color: rgba(224, 88, 88, 18);
+}
+.ctrash:hover, .ctrash:focus {
+	border-color: #e05858;
+	background-color: rgba(224, 88, 88, 76);
+	color: #ffffff;
+}
+.ctoggle {
+	border: 2dp #e8a44a;
+}
+.ctoggle .tg.on {
+	background-color: #e8a44a;
+	color: #050d12;
+}
+.ctoggle:hover {
+	background-color: rgba(232, 164, 74, 48);
+}
+.ctoggle:focus {
+	border-color: #f4c178;
+}
+
+/* ---- modals & scrollbars --------------------------------------------------------------------- */
+#mshade {
+	background-color: rgba(3, 9, 13, 180);
+}
+#modal {
+	background-color: rgba(8, 22, 30, 248);
+	border: 1dp #1b4354;
+}
+.mtitle {
+	color: #e05858;
+}
+.mtext {
+	color: #c8dfe3;
+}
+.hashes {
+	color: #6b8e94;
+}
+scrollbarvertical sliderbar {
+	background-color: #1b4354;
+}
