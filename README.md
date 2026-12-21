@@ -83,6 +83,8 @@ Use the **WASD + Mouse** preset (select **WASD + Mouse** in `F1` → `Controls` 
 | Menu / Pause | `Start` | `Enter` |
 
 > [!TIP]
+> **Camera zoom:** Press **`Y`** (`Z`) to zoom in; **hold `B` (`F`/`C`) + Analog Stick `Down` (`S`)** to zoom all the way back out.
+>
 > **Day 1 setup:** The aquarium starts with the overhead light **OFF**. Press `Arrow Keys` to cycle to **`LIGHT`**, press `Up` to turn the light on, then set **`HEATER`** (~15–19 °C) and **`O2SUPPLY`**. To drop your egg into the tank: press **`Q` / `Tab`** (`L`) to open the **Storage Matrix**, move to the white egg with `WASD`, **hold `Right Click` + `E`** (`X` + `R`) to grab it onto the clipboard icon, press **`Q` / `Tab`** (`L`) to return to the tank, and **release** to drop the egg into the water.
 
 ### Hotkeys & Menu
