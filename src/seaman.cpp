@@ -3,6 +3,7 @@
 // Game facts and static analysis: docs/findings/phase-00.md, docs/findings/phase-02-render.md.
 
 #include <algorithm>
+#include <atomic>
 #include <cstdint>
 
 #include "dream/render/input.h"
@@ -22,23 +23,43 @@ constexpr std::uint32_t kNjAspectYAddr = 0x8C4AA4E0u;
 constexpr float kAspect4x3 = 4.0f / 3.0f;
 constexpr float kMaxAspect = 32.0f / 9.0f;
 
+// Set to 4 frames every time Seaman's Storage Matrix tick (0x8C0ACD74) runs. Because the 4x3 blue
+// grid lines are baked into the 640x480 full-screen backdrop quad (0x67DDE0), forcing aspect_x to
+// 1.0f while the Storage Matrix is open keeps the 3D egg & food pellets dead-center inside their
+// grid slots across every aspect ratio (16:9, 21:9, 32:9, 4:3).
+std::atomic<int> g_storage_matrix_ttl{0};
+
 void apply_widescreen(dream::System& sys, float aspect) {
     auto& m = sys.memory;
     const float ay = dreamcomp::read_f32(m, kNjAspectYAddr);
     // Only patch once Ninja has initialized _nj_screen_ (aspect_y == 1.0f).
     if (ay < 0.99f || ay > 1.01f)
         return;
+    if (g_storage_matrix_ttl.load(std::memory_order_relaxed) > 0) {
+        dreamcomp::write_f32(m, kNjAspectXAddr, 1.0f);
+        return;
+    }
     const float clamped = std::clamp(aspect, kAspect4x3, kMaxAspect);
     const float ax = (clamped > kAspect4x3 + 0.005f) ? (kAspect4x3 / clamped) : 1.0f;
     dreamcomp::write_f32(m, kNjAspectXAddr, ax);
 }
 
-// Seaman controls:
-//   Stick / D-Pad = hand cursor movement in the vivarium tank
-//   A             = Hold to Talk (microphone) / Grab & tap glass
-//   B             = Cancel / Let go
-//   L / R         = Camera / menu navigation triggers
-//   Start         = Menu / Pause
+void on_port_vblank(dream::System&, dreamcomp::Settings&) {
+    int ttl = g_storage_matrix_ttl.load(std::memory_order_relaxed);
+    if (ttl > 0)
+        g_storage_matrix_ttl.store(ttl - 1, std::memory_order_relaxed);
+}
+
+// Seaman controls (verified from official manual + live tank/Storage Matrix tests):
+//   WASD          = Analog Stick (move hand cursor / highlight Storage Matrix slot)
+//   Arrow Keys    = D-Pad (Habitat Operation Panel: LIGHT / HEATER / O2SUPPLY)
+//   Space / LMB   = A (Hold to Talk / Confirm)
+//   RMB / LShift  = X (Hand cursor / tickle; hold with R Trigger to GRAB items)
+//   E / MMB       = R Trigger (hold with X to GRAB egg/food; with L for overhead view)
+//   Q / Tab       = L Trigger (toggle Aquarium <-> Storage Matrix item case)
+//   F / C         = B (hold + Stick to zoom camera in/out)
+//   Z             = Y (close-up / lock-on Seaman)
+//   Return        = Start (menu / pause)
 dream::render::DeviceBindings seaman_wasd_mouse_preset() {
     using dream::render::BindSource;
     using dream::render::Binding;
@@ -49,13 +70,9 @@ dream::render::DeviceBindings seaman_wasd_mouse_preset() {
     auto mouse = [](const char* name) { return Binding{BindSource::MouseButton, name, 1}; };
 
     d[PadControl::StickUp] = key("W");
-    d.slot(PadControl::StickUp, 1) = key("Up");
     d[PadControl::StickDown] = key("S");
-    d.slot(PadControl::StickDown, 1) = key("Down");
     d[PadControl::StickLeft] = key("A");
-    d.slot(PadControl::StickLeft, 1) = key("Left");
     d[PadControl::StickRight] = key("D");
-    d.slot(PadControl::StickRight, 1) = key("Right");
 
     d[PadControl::Up] = key("Up");
     d[PadControl::Down] = key("Down");
@@ -64,12 +81,15 @@ dream::render::DeviceBindings seaman_wasd_mouse_preset() {
 
     d[PadControl::A] = key("Space");
     d.slot(PadControl::A, 1) = mouse("left");
-    d[PadControl::B] = mouse("right");
-    d.slot(PadControl::B, 1) = key("X");
-    d[PadControl::X] = key("C");
-    d[PadControl::Y] = key("Z");
-    d[PadControl::LeftTrigger] = key("Q");
+    d[PadControl::X] = mouse("right");
+    d.slot(PadControl::X, 1) = key("Left Shift");
     d[PadControl::RightTrigger] = key("E");
+    d.slot(PadControl::RightTrigger, 1) = mouse("middle");
+    d[PadControl::LeftTrigger] = key("Q");
+    d.slot(PadControl::LeftTrigger, 1) = key("Tab");
+    d[PadControl::B] = key("F");
+    d.slot(PadControl::B, 1) = key("C");
+    d[PadControl::Y] = key("Z");
     d[PadControl::Start] = key("Return");
     return d;
 }
@@ -92,17 +112,25 @@ const dreamcomp::PortInfo kPortInfo = [] {
     p.hud.min_shared = 2;
     p.hud.overlay_z = 1000.0f;
     p.hud.full_width = 600.0f;
-    // Keep polygons=false: Seaman's 3D aquarium back wall, rails, and sand cross-section are
-    // ordinary translucent polygons (pt=4) sharing depths, so hud.polygons=true squishes them
-    // back to 4:3 width and opens black gaps inside the tank at 16:9.
-    p.hud.polygons = false;
+    // Correct screen-space 2D UI polygons (CAUTION sign, Habitat panel, Storage Matrix 4x3 blue
+    // boxes: all packed col_type==0 at z>=0.01) while leaving 3D aquarium walls/rails/sand
+    // (float/intensity col_type 1/2 at z~0.0003) and 3D bubbles untouched.
+    p.hud.polygons = true;
+    p.hud.packed_polygons_only = true;
+    p.hud.polygon_min_z = 0.01f;
     p.hud.backdrop_cover = 0.6f;
+    p.on_vblank = &on_port_vblank;
     return p;
 }();
 
 dreamcomp::RegisterPort g_register_port(kPortInfo);
 
 }  // namespace
+
+DC_HOOK_ENTRY(storage_matrix_tick) {
+    g_storage_matrix_ttl.store(4, std::memory_order_relaxed);
+    return false;
+}
 
 // Metrowerks CodeWarrior __ptmf_scall thunk (0x8C0101BC..0x8C0101D2) ends with `jmp @r3`
 // followed by a literal 0x0000 in the delay slot. Execute the exact pointer-to-member-function

@@ -65,6 +65,26 @@ When launched standalone, settings and VMU saves are stored under:
 
 When launched via **RecompLauncher**, settings and VMU saves are stored in the launcher-managed `{data}` directory (`--settings {data}/settings.ini`).
 
+### Controls & Day 1 Quick Start
+
+Use the **WASD + Mouse** preset (select **WASD + Mouse** in `F1` → `Controls` if updating from an older bindings file):
+
+| Action | Dreamcast | Keyboard / Mouse |
+|---|---|---|
+| Move hand cursor / select item slot | Analog Stick | `W` `A` `S` `D` |
+| Habitat Panel (`LIGHT`, `HEATER`, `O2SUPPLY`) | D-Pad | `Arrow Keys` (`Left`/`Right` cycle, `Up`/`Down` adjust) |
+| **Hold to Talk** (Microphone) / Confirm | `A` | `Space` or `Left Click` |
+| Hand cursor / tickle (with `R` = Grab) | `X` | `Right Click` or `Left Shift` |
+| **Grab / Pinch** (hold with `X`) | `R Trigger` | `E` or `Middle Click` |
+| **Toggle Aquarium ↔ Storage Matrix (Case)** | `L Trigger` | `Q` or `Tab` |
+| Zoom camera in/out (hold + Stick) | `B` | `F` or `C` |
+| Focus / close-up on Seaman | `Y` | `Z` |
+| Overhead tank view | `L` + `R` | `Q` + `E` |
+| Menu / Pause | `Start` | `Enter` |
+
+> [!TIP]
+> **Day 1 setup:** The aquarium starts with the overhead light **OFF**. Press `Arrow Keys` to cycle to **`LIGHT`**, press `Up` to turn the light on, then set **`HEATER`** (~15–19 °C) and **`O2SUPPLY`**. To drop your egg into the tank: press **`Q` / `Tab`** (`L`) to open the **Storage Matrix**, move to the white egg with `WASD`, **hold `Right Click` + `E`** (`X` + `R`) to grab it onto the clipboard icon, press **`Q` / `Tab`** (`L`) to return to the tank, and **release** to drop the egg into the water.
+
 ### Hotkeys & Menu
 
 | Input | Action |

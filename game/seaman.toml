@@ -71,9 +71,15 @@ extra = [
   0x0C0ACAEC,
   0x0C0ACB0C,
   0x0C0AD354,
+  # Reached inside Storage Matrix / Item Case screen (round 5)
+  0x0C0ACD74,
+  0x0C0ACD94,
 ]
 
 # Metrowerks CodeWarrior __ptmf_scall (0x8C0101BC..0x8C0101D2) has literal 0x0000 in the
 # delay slot of `jmp @r3` (0x8C0101D0).
+# Storage Matrix per-frame tick (0x8C0ACD74) forces _nj_screen_aspect_x_ = 1.0f while the
+# 640x480 baked blue 4x3 grid backdrop is visible so 3D items align dead-center in their slots.
 [hooks]
 "0x8C0101BC" = "ptmf_scall@entry"
+"0x8C0ACD74" = "storage_matrix_tick@entry"
