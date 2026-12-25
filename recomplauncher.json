@@ -48,7 +48,7 @@
         "fps": "60",
         "frame_timing": "display",
         "latency": "standard",
-        "hud_layout": "edges",
+        "hud_layout": "center",
         "volume": "100",
         "clip": "hard",
         "mic_device": "",
@@ -129,7 +129,7 @@
         { "label": "Original (4:3 Center)", "set": { "hud_layout": "center" } }
       ],
       "when": { "aspect": "expanded" },
-      "defaults": { "hud_layout": "edges" }
+      "defaults": { "hud_layout": "center" }
     },
     {
       "id": "fps",

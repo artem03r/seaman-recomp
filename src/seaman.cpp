@@ -44,6 +44,10 @@ void apply_widescreen(dream::System& sys, float aspect) {
     dreamcomp::write_f32(m, kNjAspectXAddr, ax);
 }
 
+void on_port_start(dream::System&, dreamcomp::Settings&) {
+    g_storage_matrix_ttl.store(0, std::memory_order_relaxed);
+}
+
 void on_port_vblank(dream::System&, dreamcomp::Settings&) {
     int ttl = g_storage_matrix_ttl.load(std::memory_order_relaxed);
     if (ttl > 0)
@@ -119,6 +123,8 @@ const dreamcomp::PortInfo kPortInfo = [] {
     p.hud.packed_polygons_only = true;
     p.hud.polygon_min_z = 0.01f;
     p.hud.backdrop_cover = 0.6f;
+    p.hud.allow_edges = false;
+    p.on_start = &on_port_start;
     p.on_vblank = &on_port_vblank;
     return p;
 }();

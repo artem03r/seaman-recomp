@@ -74,6 +74,29 @@ extra = [
   # Reached inside Storage Matrix / Item Case screen (round 5)
   0x0C0ACD74,
   0x0C0ACD94,
+  # Static function-table sweep (v0.1.1): 7 library/render-dispatch entries (0x0C2756C4..0x0C2756F8)
+  0x0C208484,
+  0x0C208B00,
+  0x0C208E00,
+  0x0C2090E0,
+  0x0C209380,
+  0x0C209C00,
+  0x0C209E80,
+  # Library dispatch pair (0x0C277A88..0x0C277A8C)
+  0x0C22B7A8,
+  0x0C22BB70,
+  # Callback table entry (0x0C13CDB4)
+  0x0C0CB668,
+  # CodeWarrior C++ vtable entries (0x0C129ABC..0x0C12C3D0)
+  0x0C026968,
+  0x0C03C43C,
+  0x0C05D860,
+  0x0C09DEC8,
+  0x0C09E2E8,
+  0x0C0A481C,
+  0x0C0ABC38,
+  0x0C0AD7EC,
+  0x0C103100,
 ]
 
 # Metrowerks CodeWarrior __ptmf_scall (0x8C0101BC..0x8C0101D2) has literal 0x0000 in the
