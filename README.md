@@ -1,48 +1,112 @@
-# Seaman: Recompiled
+# Seaman Recompiled
 
-A clean-room static recompilation of **Seaman** (Vivarium / Sega, USA `MK-51048` V1.001) for Windows x64, built on [dreamcomp](dreamcomp/README.md).
+[![Get it on RecompLauncher](docs/screenshots/recomplauncher-badge.svg)](https://recomplauncher.com/)
+
+A native Windows x64 PC port of Vivarium's Dreamcast virtual-pet classic: talk to Seaman directly through any PC microphone, manage your aquarium in 16:9 widescreen with high-resolution Vulkan rendering, control the real-time clock with built-in time-advance buttons, and keep your tank timeline saved persistently.
+
+| | |
+| --- | --- |
+| ![Lit aquarium tank in 16:9 widescreen](docs/screenshots/tank-16x9.jpg) | ![Storage matrix item case in 16:9 widescreen](docs/screenshots/storage-matrix.jpg) |
+| ![Clock caution screen synced to local time](docs/screenshots/caution-clock.jpg) | ![Tank heater habitat control panel](docs/screenshots/heater-panel.jpg) |
 
 > [!IMPORTANT]
-> **No copyrighted game data is included in this repository.**
-> You must supply your own legally owned **Seaman (USA)** disc image (`.cue`, `.gdi`, or `.chd`) to configure, build, and play.
+> **No copyrighted game data is included in this repository or its releases.**
+> Bring your own legally owned copy of **Seaman** (USA, `MK-51048` V1.001) as a `.cue` + `.bin`, `.gdi`, or `.chd` disc image to play or build from source.
 
----
+## Key features
 
-## Features
+- **Native PC microphone bridge** — Routes any SDL3-supported PC microphone straight into the Dreamcast microphone peripheral so you can speak directly to Seaman. Includes device selection, input gain (`0–200%`), **Always On** or **Push-to-Talk** modes, mute toggle, and a live level meter.
+- **Real-Time Clock sync & time-advance controls** — Syncs the Dreamcast clock to your system clock with a persistent offset and live in-game jump buttons (`+1h`, `+6h`, `+12h`, `+24h`, and **Reset to Real Time** with a warning before rolling the clock backward).
+- **16:9 widescreen & 4:3 toggle** — Expands the aquarium view to 16:9 widescreen by default with configurable edge or center HUD anchoring, or switch back to original 4:3 framing at any time.
+- **High-resolution Vulkan rendering** — Scale internal resolution from `1x` (480p) up to `8x` (3840p) with hardware-accelerated PowerVR2 rendering.
+- **Authentic audio & persistent VMU saves** — Full speech, sound effects, and music playback (with optional softened loudness clipping) plus automatic VMU save-file persistence across sessions.
+- **Custom aquarium launcher & in-game overlay** — Configure graphics, sound, controls, microphone, and clock settings from the desktop launcher or live inside the game (`F1` / `Esc` / `Select`).
 
-- **Static SH-4 Recompilation:** Translates `1ST_READ.BIN` (the sole SH-4 executable — no external overlays) to native x86-64 C++ via `dreamcomp` (`clang-cl` + Ninja) with a Vulkan 1.3 PowerVR2 renderer.
-- **Native Maple Microphone Bridge:** Emulates the Dreamcast Sound Input Peripheral (`syWssip` / `MAPLE_FUNC_MICROPHONE`) using SDL3 live audio recording so you can speak directly to Seaman with any PC microphone. Supports device selection, gain, Always-On / Push-to-Talk mode, mute toggle, a live level meter, and deterministic `--mic-wav` input for headless testing.
-- **AICA RTC Sync & Time-Advance Controls:** Syncs the Dreamcast real-time clock to your system clock with persistent `rtc_offset_seconds` and live in-game jump buttons (`+1h`, `+6h`, `+12h`, `+24h`, `Reset to Real Time`, with a warning before rolling the clock backward).
-- **16:9 Widescreen & 4:3 Toggle:** Expanded 16:9 aspect ratio by default with edge-anchored HUD layout, plus an option to switch back to original 4:3 framing (`F2` / `F3` HUD editor).
-- **Custom Aquarium Launcher & Overlay:** Full-bleed obsidian-teal and vivarium-amber RmlUi launcher (`--launcher`) and in-game Options Menu (`F1` / `Esc` / gamepad `Select`), with rumble controls removed to match original hardware.
-- **VMU Saves & Audio:** Persistent VMU save support (`vmu_a1.bin`), Manatee/AICA sound driver and CRI ADX speech/music playback, and flexible Keyboard/Mouse or Gamepad input.
+## Quick start
 
----
+### Option 1: RecompLauncher (Recommended)
 
-## Requirements (Windows x64)
+Install and manage updates automatically through [RecompLauncher](https://recomplauncher.com/). The repository includes a verified [recomplauncher.json](recomplauncher.json) manifest — point it at your USA `MK-51048` disc image and press Play.
 
-- **OS:** Windows 10 or Windows 11 (x64)
-- **GPU:** Vulkan 1.3-capable graphics driver
-- **Microphone:** Any SDL3-supported recording device (optional for boot checks; required to talk to Seaman)
-- **Build Tools (for building from source):**
-  - Visual Studio 2022 (Desktop development with C++ + Clang/LLVM `clang-cl` component)
-  - Ninja (`winget install Ninja-build.Ninja`)
-  - Khronos Vulkan SDK (`winget install KhronosGroup.VulkanSDK`)
-  - Python 3.12+
-  - Your own **Seaman (USA, `MK-51048`)** disc image (`.cue` + `.bin`, `.gdi`, or `.chd`)
+### Option 2: Standalone release
 
----
+1. Download the latest Windows x64 ZIP from [GitHub Releases](https://github.com/artem03r/seaman-recomp/releases/latest).
+2. Extract the ZIP to a folder of your choice.
+3. Run `seaman-recomp.exe` to open the built-in launcher.
+4. Select your **Seaman (USA, `MK-51048`)** `.cue`, `.gdi`, or `.chd` disc image and launch.
 
-## Quick Start (Building from Source)
+Standalone settings and VMU saves are stored in:
 
-Run all commands from the repository root in a PowerShell terminal:
+```text
+%APPDATA%/dreamcomp/seaman/settings.ini
+```
+
+When launched through RecompLauncher, settings and saves stay inside the launcher-managed `{data}` folder.
+
+## Controls & hotkeys
+
+| Input | Action |
+| --- | --- |
+| `F1` / `Esc` / Gamepad `Select` | Open the in-game Options Menu (`General`, `Controls`, `Graphics`, `Sound`, Microphone & Clock) |
+| `F2` / `F3` | Open the in-game HUD anchor editor (`F2` outlines, `F3` list) |
+| `Alt+Enter` | Toggle borderless fullscreen |
+
+Use the built-in **`WASD + Mouse`** preset (select it in `F1` -> `Controls` if updating from an older bindings file):
+
+| Action | Dreamcast | Keyboard / Mouse |
+| --- | --- | --- |
+| Move hand cursor / select item slot | Analog Stick | `W` `A` `S` `D` |
+| Habitat Panel (`LIGHT`, `HEATER`, `O2SUPPLY`) | D-Pad | `Arrow Keys` (`Left`/`Right` cycle, `Up`/`Down` adjust) |
+| **Hold to Talk** (Microphone) / Confirm | `A` | `Space` or `Left Click` |
+| Hand cursor / tickle (with `R` = Grab) | `X` | `Right Click` or `Left Shift` |
+| **Grab / Pinch** (hold with `X`) | `R Trigger` | `E` or `Middle Click` |
+| **Toggle Aquarium / Storage Matrix (Case)** | `L Trigger` | `Q` or `Tab` |
+| Zoom camera in/out (hold + Stick) | `B` | `F` or `C` |
+| Focus / close-up on Seaman | `Y` | `Z` |
+| Overhead tank view | `L` + `R` | `Q` + `E` |
+| Menu / Pause | `Start` | `Enter` |
+
+> [!TIP]
+> **Day 1 setup:** The tank starts with the overhead light **OFF**. Cycle to **`LIGHT`** with `Arrow Keys` and press `Up` to turn it on, then set **`HEATER`** (~15–19 °C) and **`O2SUPPLY`**. To drop your egg into the tank, press **`Q` / `Tab`** to open the Storage Matrix, move to the white egg with `WASD`, **hold `Right Click` + `E`** to grab it, press **`Q` / `Tab`** to return to the tank, and release.
+
+Key microphone and clock entries in `settings.ini`:
+- `mic_device` — Recording device name (blank uses the system default).
+- `mic_gain` — Input gain multiplier (`0`–`200`, default `100`%).
+- `mic_mode` — `always_on` (default) or `ptt` (Push-to-Talk).
+- `mic_muted` — Mute microphone input (`false` / `true`).
+- `mic_ptt_key` — SDL scancode name for Push-to-Talk (default `V`).
+- `rtc_offset_seconds` — Persistent signed offset applied to the system clock in seconds (default `0`).
+
+> [!NOTE]
+> Seaman reacts to backward jumps in the Dreamcast clock. Use the time-advance buttons carefully before resetting back to real time if you want to keep your tank's timeline intact.
+
+## Project status
+
+The game is playable on Windows x64 (Vulkan 1.3) with live PC microphone capture, RTC sync and offset controls, 16:9 widescreen, audio playback, and persistent VMU saves.
+
+- See [docs/findings/soak-audit.md](docs/findings/soak-audit.md) for the automated soak audit, [docs/findings/phase-00.md](docs/findings/phase-00.md) for the disc/microphone/RTC survey, and [docs/findings/phase-02-render.md](docs/findings/phase-02-render.md) for rendering notes.
+
+When reporting an issue, please include your release version, GPU and driver version, microphone device and mode, internal resolution scale, and aspect ratio.
+
+## Build from source
+
+Requirements on **Windows 10 / 11 (x64)**:
+- Vulkan 1.3-capable GPU and driver
+- Any SDL3-supported microphone (optional for boot checks; required to talk to Seaman)
+- Visual Studio 2022 (Desktop development with C++ + Clang/LLVM `clang-cl` component)
+- Ninja (`winget install Ninja-build.Ninja`)
+- Khronos Vulkan SDK (`winget install KhronosGroup.VulkanSDK`)
+- Python 3.12+
+- Your own **Seaman (USA, `MK-51048`)** disc image
+
+Run from the repository root in PowerShell:
 
 ```powershell
 # 1. Fetch SDL3 dependencies into dreamcomp/.deps/
 python dreamcomp/tools/dc.py deps
 
-# 2. Verify your USA disc image (MK-51048) and extract 1ST_READ.BIN locally (git-ignored)
-python dreamcomp/tools/dc.py setup . --disc "D:/path/to/Seaman (USA).cue"
+# 2. Verify your USA disc image (MK-51048) and extract local binaries (git-ignored)
+python dreamcomp/tools/dc.py setup . --disc "C:/path/to/Seaman (USA).cue"
 
 # 3. Configure and build seaman-recomp.exe (clang-cl + Ninja)
 python dreamcomp/tools/dc.py build .
@@ -51,86 +115,22 @@ python dreamcomp/tools/dc.py build .
 python dreamcomp/tools/dc.py run . --window
 ```
 
-You can also launch `build/game/seaman-recomp.exe` directly to open the built-in RmlUi launcher, or run it through **RecompLauncher** using `recomplauncher.json`.
+This repository enforces strict clean-room hygiene via `.gitignore` and a local pre-commit hook (`dreamcomp/tools/audit.py`) so no disc images, extracted binaries, VMU dumps, or large binary assets are ever committed.
 
----
+## Credits and license
 
-## Configuration & Controls
+Built on [dreamcomp](https://github.com/artem03r/dreamcomp) and the Dreamcast static recompilation ecosystem. Thanks to upstream contributors and testers for bug reports and gameplay feedback.
 
-When launched standalone, settings and VMU saves are stored under:
+AI-assisted coding tools were used during development. The project uses automated soak sweeps, audio analysis, unit tests, and gameplay captures to verify behavior.
 
-```text
-%APPDATA%/dreamcomp/seaman/settings.ini
-```
+Source code is licensed under the **GNU General Public License v2.0** — see [LICENSE](LICENSE). Third-party components retain their own licenses. This is an unofficial fan project and is unaffiliated with Vivarium or SEGA.
 
-When launched via **RecompLauncher**, settings and VMU saves are stored in the launcher-managed `{data}` directory (`--settings {data}/settings.ini`).
+## My other Dreamcast PC Recompilation projects
 
-### Controls & Day 1 Quick Start
-
-Use the **WASD + Mouse** preset (select **WASD + Mouse** in `F1` → `Controls` if updating from an older bindings file):
-
-| Action | Dreamcast | Keyboard / Mouse |
-|---|---|---|
-| Move hand cursor / select item slot | Analog Stick | `W` `A` `S` `D` |
-| Habitat Panel (`LIGHT`, `HEATER`, `O2SUPPLY`) | D-Pad | `Arrow Keys` (`Left`/`Right` cycle, `Up`/`Down` adjust) |
-| **Hold to Talk** (Microphone) / Confirm | `A` | `Space` or `Left Click` |
-| Hand cursor / tickle (with `R` = Grab) | `X` | `Right Click` or `Left Shift` |
-| **Grab / Pinch** (hold with `X`) | `R Trigger` | `E` or `Middle Click` |
-| **Toggle Aquarium ↔ Storage Matrix (Case)** | `L Trigger` | `Q` or `Tab` |
-| Zoom camera in/out (hold + Stick) | `B` | `F` or `C` |
-| Focus / close-up on Seaman | `Y` | `Z` |
-| Overhead tank view | `L` + `R` | `Q` + `E` |
-| Menu / Pause | `Start` | `Enter` |
-
-> [!TIP]
-> **Camera zoom:** Press **`Y`** (`Z`) to zoom in; **hold `B` (`F`/`C`) + Analog Stick `Down` (`S`)** to zoom all the way back out.
->
-> **Day 1 setup:** The aquarium starts with the overhead light **OFF**. Press `Arrow Keys` to cycle to **`LIGHT`**, press `Up` to turn the light on, then set **`HEATER`** (~15–19 °C) and **`O2SUPPLY`**. To drop your egg into the tank: press **`Q` / `Tab`** (`L`) to open the **Storage Matrix**, move to the white egg with `WASD`, **hold `Right Click` + `E`** (`X` + `R`) to grab it onto the clipboard icon, press **`Q` / `Tab`** (`L`) to return to the tank, and **release** to drop the egg into the water.
-
-### Hotkeys & Menu
-
-| Input | Action |
-|---|---|
-| `F1` / `Esc` / Gamepad `Select` | Toggle the in-game Options Menu (`General`, `Controls`, `Graphics`, `Sound`, Microphone & Clock controls) |
-| `F2` / `F3` | Open the in-game HUD anchor editor (`F2` visual outlines, `F3` per-piece list) |
-| `Alt+Enter` | Toggle borderless fullscreen |
-
-Key microphone and clock settings in `settings.ini`:
-
-- `mic_device` — Recording device name (`""` = system default, matching `SDL_GetAudioDeviceName()`).
-- `mic_gain` — Recording input gain multiplier (`0`–`200`, default `100`%).
-- `mic_mode` — `always_on` (default) or `ptt` (Push-to-Talk).
-- `mic_muted` — Mute microphone input (`false` / `true`).
-- `mic_ptt_key` — SDL scancode name for Push-to-Talk (default `V`).
-- `rtc_offset_seconds` — Persistent signed offset applied on top of the host clock (seconds, default `0`).
-
-> [!NOTE]
-> Seaman reacts to backward jumps in the Dreamcast clock. Use the `+1h` / `+6h` / `+12h` / `+24h` controls carefully if you want to keep your tank's timeline intact before resetting to real time.
-
-### Packaging a Clean-Room Release
-
-```powershell
-python tools/package_release.py
-```
-
-Stages strictly whitelisted files, checks for forbidden Dreamcast extensions/signatures and local-path/PII leaks (ASCII and UTF-16LE), and writes `dist/seaman-recomp-v<VERSION>-win64.zip` plus `dist/SHA256SUMS.txt`.
-
----
-
-## Clean-Room Policy
-
-- `.gitignore` blocks all disc images (`*.cue`, `*.gdi`, `*.chd`, `*.iso`, `*.bin`), extracted binaries (`game/extracted/`), local builds (`build/`), settings, and VMU saves (`*.vmu`, `*.vms`, `*.vmi`).
-- A Git `pre-commit` hook runs `dreamcomp/tools/audit.py` to reject staged copyrighted assets or disc signatures.
-- No copyrighted audio, speech models, textures, or executables are distributed with this repository.
-
----
-
-## Documentation
-
-- [docs/findings/phase-00.md](docs/findings/phase-00.md) — Phase 00 disc, `syWssip`, RTC, and display survey
-
----
-
-## License
-
-Licensed under the **GNU General Public License v2.0** — see [LICENSE](LICENSE).
+- **Spawn: In the Demon's Hand Recompiled** — https://github.com/artem03r/spawn-demon-recomp
+- **Jet Grind Radio Recompiled** — https://github.com/artem03r/jgr-recomp
+- **Sword of the Berserk: Guts' Rage Recompiled** — https://github.com/artem03r/berserk-recomp
+- **Seaman Recompiled** — https://github.com/artem03r/seaman-recomp
+- **Alien Front Online Recompiled** — https://github.com/artem03r/alien-front-recomp
+- **Frame Gride Recompiled** — https://github.com/artem03r/frame-gride-recomp
+- **dreamcomp (shared Dreamcast recompilation framework)** — https://github.com/artem03r/dreamcomp
