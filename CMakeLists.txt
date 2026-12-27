@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(seaman_recomp VERSION 0.2.0 LANGUAGES C CXX)
+project(seaman_recomp VERSION 0.2.1 LANGUAGES C CXX)
 
 # Seaman (Dreamcast) as a native PC port, built with dreamcomp.
 # dreamcomp is the `dreamcomp/` submodule; a local checkout elsewhere can be used instead with
