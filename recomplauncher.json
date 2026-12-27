@@ -3,6 +3,7 @@
   "format": 1,
   "name": "Seaman: Recompiled",
   "repo": "artem03r/seaman-recomp",
+  "retroachievements": true,
   "inputs": [
     {
       "id": "game",
