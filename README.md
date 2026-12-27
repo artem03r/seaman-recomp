@@ -2,12 +2,13 @@
 
 [![Get it on RecompLauncher](docs/screenshots/recomplauncher-badge.svg)](https://recomplauncher.com/)
 
-A native Windows x64 PC port of Vivarium's Dreamcast virtual-pet classic: talk to Seaman directly through any PC microphone, manage your aquarium in 16:9 widescreen with high-resolution Vulkan rendering, control the real-time clock with built-in time-advance buttons, and keep your tank timeline saved persistently.
+A native Windows x64 PC port of Vivarium's Dreamcast virtual-pet classic: talk to Seaman directly through any PC microphone, manage your aquarium in 16:9 widescreen with high-resolution Vulkan rendering and opt-in SMAA/SSAO/HD UI upscaling, optional casual RetroAchievements, control the real-time clock with built-in time-advance buttons, and keep your tank timeline saved persistently.
 
 | | |
 | --- | --- |
 | ![Lit aquarium tank in 16:9 widescreen](docs/screenshots/tank-16x9.jpg) | ![Storage matrix item case in 16:9 widescreen](docs/screenshots/storage-matrix.jpg) |
 | ![Clock caution screen synced to local time](docs/screenshots/caution-clock.jpg) | ![Tank heater habitat control panel](docs/screenshots/heater-panel.jpg) |
+| ![Graphics tab with opt-in SMAA, SSAO, and HD UI upscaling](docs/screenshots/graphics-enhancements.jpg) | ![Achievements tab with casual RetroAchievements sign-in](docs/screenshots/retroachievements.jpg) |
 
 > [!IMPORTANT]
 > **No copyrighted game data is included in this repository or its releases.**
@@ -19,6 +20,9 @@ A native Windows x64 PC port of Vivarium's Dreamcast virtual-pet classic: talk t
 - **Real-Time Clock sync & time-advance controls** — Syncs the Dreamcast clock to your system clock with a persistent offset and live in-game jump buttons (`+1h`, `+6h`, `+12h`, `+24h`, and **Reset to Real Time** with a warning before rolling the clock backward).
 - **16:9 widescreen & 4:3 toggle** — Expands the aquarium view to 16:9 widescreen by default with configurable edge or center HUD anchoring, or switch back to original 4:3 framing at any time.
 - **High-resolution Vulkan rendering** — Scale internal resolution from `1x` (480p) up to `8x` (3840p) with hardware-accelerated PowerVR2 rendering.
+- **Opt-in Graphics enhancements (default Off)** — Enable **SMAA 1x** anti-aliasing, depth-based **SSAO**, and clean-room **HD UI texture upscaling** live from the compact **Graphics** tab without changing stock rendering by default.
+- **Crisp native pacing** — Runs at the original Dreamcast cadence with no forced frame blending, plus selectable **Match display** or **Exact 59.94 Hz** frame timing.
+- **RetroAchievements (Casual / Softcore mode, opt-in)** — Connects directly to [RetroAchievements GameID 3479](https://retroachievements.org/game/3479) (`MK-51048` V1.001) via `elripalda/RecompAchievements` and `rcheevos`. Off by default (zero network traffic and zero frame overhead when disabled), token-only sign-in (never saves plaintext passwords to `settings.ini`), and non-blocking corner unlock toasts.
 - **Authentic audio & persistent VMU saves** — Full speech, sound effects, and music playback (with optional softened loudness clipping) plus automatic VMU save-file persistence across sessions.
 - **Custom aquarium launcher & in-game overlay** — Configure graphics, sound, controls, microphone, and clock settings from the desktop launcher or live inside the game (`F1` / `Esc` / `Select`).
 
@@ -26,7 +30,7 @@ A native Windows x64 PC port of Vivarium's Dreamcast virtual-pet classic: talk t
 
 ### Option 1: RecompLauncher (Recommended)
 
-Install and manage updates automatically through [RecompLauncher](https://recomplauncher.com/). The repository includes a verified [recomplauncher.json](recomplauncher.json) manifest — point it at your USA `MK-51048` disc image and press Play.
+Install and manage updates automatically through [RecompLauncher](https://recomplauncher.com/). The repository includes a verified [recomplauncher.json](recomplauncher.json) manifest configured to launch straight into the game (`"opens": "game"`) with `"retroachievements": true` — point it at your USA `MK-51048` disc image and press Play.
 
 ### Option 2: Standalone release
 
@@ -47,7 +51,7 @@ When launched through RecompLauncher, settings and saves stay inside the launche
 
 | Input | Action |
 | --- | --- |
-| `F1` / `Esc` / Gamepad `Select` | Open the in-game Options Menu (`General`, `Controls`, `Graphics`, `Sound`, Microphone & Clock) |
+| `F1` / `Esc` / Gamepad `Select` | Open the in-game Options Menu (`General`, `Controls`, `Graphics`, `Sound`, `Achievements`, Microphone & Clock) |
 | `F2` / `F3` | Open the in-game HUD anchor editor (`F2` outlines, `F3` list) |
 | `Alt+Enter` | Toggle borderless fullscreen |
 
@@ -119,7 +123,7 @@ This repository enforces strict clean-room hygiene via `.gitignore` and a local 
 
 ## Credits and license
 
-Built on [dreamcomp](https://github.com/artem03r/dreamcomp) and the Dreamcast static recompilation ecosystem. Thanks to upstream contributors and testers for bug reports and gameplay feedback.
+Built on [dreamcomp](https://github.com/artem03r/dreamcomp) and the Dreamcast static recompilation ecosystem. Thanks to upstream contributors and testers for bug reports and gameplay feedback. RetroAchievements support powered by RetroAchievements (`retroachievements.org`) via `elripalda/RecompAchievements` and `rcheevos`.
 
 AI-assisted coding tools were used during development. The project uses automated soak sweeps, audio analysis, unit tests, and gameplay captures to verify behavior.
 
