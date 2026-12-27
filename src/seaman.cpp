@@ -7,6 +7,7 @@
 #include <cstdint>
 
 #include "dream/render/input.h"
+#include "dream/runtime/host_ext.h"
 #include "dream/runtime/sh4/abi.h"
 #include "dream/runtime/system.h"
 #include "dreamcomp/hook.h"
@@ -159,5 +160,30 @@ DC_HOOK_ENTRY(ptmf_scall) {
     const std::uint32_t target = c.r[3];
     c.pc = 0x0C0101D0u;
     dream::sh4::call_indirect(c, m, target);
+    return true;
+}
+
+// The SDK routine a title calls to leave the game (0x8C1F7E48). On a console it never returns: it
+// jumps into the IP.BIN bootstrap or the BIOS system menu. Neither exists in a recompiled build, so
+// the jump used to land on the "SEGA" text of the system area and stop the run with
+// "fault: unimplemented instruction 0x0000 at 0x41474553".
+// Seaman reaches it from the "internal clock does not match your habitat file" caution screen,
+// which appears when the clock is earlier than the save (the launcher's own clock controls, a
+// time zone change or the end of daylight saving can all do that), and from four other sites.
+// Leaving the game is closing it here: ask the launcher to quit as closing the window does, and
+// keep the guest idling on a harmless leaf routine until the launcher stops the run at the next
+// vblank. Headless runs have no launcher to ask and simply idle until their frame limit.
+DC_HOOK_ENTRY(exit_to_system) {
+    std::printf("seaman: the game asked to return to the system menu, closing. If this followed "
+                "the clock caution screen, the clock is earlier than the habitat file: advance it "
+                "(launcher clock controls or --rtc-offset) and start again.\n");
+    std::fflush(stdout);
+    if (auto& quit = dream::host::host_controls().quit)
+        quit();
+    constexpr std::uint32_t kIdleLeaf = 0x8C1F7EA8u;  // reads a port register and returns
+    for (;;) {
+        c.pc = 0x0C1F7E48u;
+        dream::sh4::call_indirect(c, m, kIdleLeaf);
+    }
     return true;
 }

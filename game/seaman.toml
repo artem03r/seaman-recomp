@@ -97,12 +97,39 @@ extra = [
   0x0C0ABC38,
   0x0C0AD7EC,
   0x0C103100,
+  # Switch-table targets the function scan missed (found with injected stage saves: Tadman
+  # behaviour 0x0C04A618 and feeding 0x0C0780D8 were hit at run time; the rest come from a
+  # sweep of inline absolute jump tables in the game code)
+  0x0C02DD6A,
+  0x0C04A618,
+  0x0C04CD38,
+  0x0C058644,
+  0x0C068EFC,
+  0x0C0780D8,
+  0x0C0783B0,
+  0x0C078638,
+  0x0C0788BC,
+  0x0C07D194,
+  0x0C0829B4,
+  0x0C0B152C,
+  0x0C0B1808,
+  0x0C0D90F4,
+  0x0C0F9668,
+  0x0C0F9FE0,
+  0x0C0FD3F4,
+  0x0C0FF47C,
+  0x0C108760,
 ]
 
 # Metrowerks CodeWarrior __ptmf_scall (0x8C0101BC..0x8C0101D2) has literal 0x0000 in the
 # delay slot of `jmp @r3` (0x8C0101D0).
 # Storage Matrix per-frame tick (0x8C0ACD74) forces _nj_screen_aspect_x_ = 1.0f while the
 # 640x480 baked blue 4x3 grid backdrop is visible so 3D items align dead-center in their slots.
+# Library "leave the game" routine (0x8C1F7E48): jumps to the IP.BIN bootstrap at 0x8C008300 or to
+# the BIOS system-menu vector, neither of which exists here. Seaman calls it from the clock
+# mismatch caution screen (console clock earlier than the habitat file) and four other sites.
+# The hook closes the game cleanly instead of faulting at 0x41474553.
 [hooks]
 "0x8C0101BC" = "ptmf_scall@entry"
 "0x8C0ACD74" = "storage_matrix_tick@entry"
+"0x8C1F7E48" = "exit_to_system@entry"
