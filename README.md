@@ -89,6 +89,7 @@ Key microphone and clock entries in `settings.ini`:
 The game is playable on Windows x64 (Vulkan 1.3) with live PC microphone capture, RTC sync and offset controls, 16:9 widescreen, audio playback, and persistent VMU saves.
 
 - See [docs/findings/soak-audit.md](docs/findings/soak-audit.md) for the automated soak audit, [docs/findings/phase-00.md](docs/findings/phase-00.md) for the disc/microphone/RTC survey, and [docs/findings/phase-02-render.md](docs/findings/phase-02-render.md) for rendering notes.
+- See [docs/testing.md](docs/testing.md) for `tools/savelab.py`: a library of memory cards for jumping to any stage of the game, and a matrix of scripted situations to run on each.
 
 When reporting an issue, please include your release version, GPU and driver version, microphone device and mode, internal resolution scale, and aspect ratio.
 
