@@ -38,7 +38,7 @@ The save is one VMU file, `SM2000US.USR`:
 | file `0x280`.. | payload: the game's user-info structure |
 | payload `0x1A0`, `0x1A4` | saved water temperature and air level (f32) |
 | payload `0x1B4` | number of creatures in the water list (one byte) |
-| payload `0x1EC + n * 0xF0` | water list record `n` (20 slots); slot 0 is the Nautilus |
+| payload `0x1EC + n * 0xF0` | water list record `n` (20 slots); slot 0 is the Nautilus on an early card, an ordinary creature later |
 
 Fields of a creature record that the tool writes:
 
@@ -54,9 +54,19 @@ Fields of a creature record that the tool writes:
 
 The rest of a new record is copied from the Nautilus record already on the card.
 
-Limits worth knowing: an injected creature is drawn, animated and simulated by the game, but the
-narrator and story progress do not know about it, so story events are not covered. A card with eight
-mixed creatures did not finish loading; one creature per card is what the recipes use.
+Limits worth knowing, and they are real ones: an injected creature is loaded, drawn and kept alive,
+but it does **not behave** like one the game made. The injected Gillman sinks to the floor within a
+minute and a half and never moves again, at any time of day. So the `stage-*` cards are good for
+finding crashes and untranslated code, not for judging behaviour or speech. Compared with a record
+from a real player's save (four baby Gillmen), the injected record differs in about a dozen fields:
+the real name is `HigyoLine` (Mushroomers are `MushroomerLine`), scale is 0.85, and `+0x44`, `+0x48`,
+`+0x4C`, `+0x68`, `+0x70`, `+0x74`, `+0xC8`..`+0xD8` and `+0xEC` all hold other values; the real save
+also has story counters at payload `0x28`..`0x74` that an injected card leaves at zero. Which of
+these matter is not worked out yet. A card with eight mixed creatures did not finish loading; one
+creature per card is what the recipes use.
+
+A real save can be used as a library card too: put its `card.vmu` and a `meta.json` (with `rtc_end`,
+the console time it was saved) in `.dreamcomp/savelab/cards/real-<name>/` and the panel lists it.
 
 ## Situations and the matrix
 
@@ -110,7 +120,8 @@ situations use them; `new-habitat`, `tank-lit` and all `stage-*` cards do not ne
 `python tools/seaman_panel.py` opens a small always-on-top window for manual sessions. It keeps one
 playtest card and its own console clock (which only moves while the game runs), and has:
 
-- **Play** and **Next day**: start the game one minute, or 24 hours, after the last session ended.
+- **Play** and **Next day**: start the game one minute after the last session ended, or at 10:00
+  the next day on the tank's clock. A freshly loaded card also starts at 10:00.
   End the session in the game first; the panel shows when the card was last written.
 - **Tank cheats**: the named cheats as live switches with a readout, through `SEAMAN_CHEAT_FILE`.
   Before each start the card is tidied to match the switches that are on.

@@ -192,8 +192,9 @@ def scripted_run(work: Path, rtc_seed: int, press: str, frames: int, shots: list
 # The save is one VMU file, SM2000US.USR: a 0x280-byte header (description, icon, CRC-16 at 0x46,
 # payload length at 0x48) followed by the game's user-info structure. Three creature lists live in
 # it; this tool only writes the water list: count byte at payload 0x1B4, 20 records of 0xF0 bytes
-# from payload 0x1EC. Slot 0 is always the Nautilus, which is used as the template for a new
-# record so that no game data has to be stored here. Field offsets within a record:
+# from payload 0x1EC. On the early cards this tool makes, slot 0 is the Nautilus, and it is used as
+# the template for a new record so that no game data has to be stored here (later in the game the
+# Nautilus is gone and slot 0 is an ordinary creature). Field offsets within a record:
 #   +0x00 name[20]   +0x18 class type   +0x1C position xyz   +0x2C rotation xyz
 #   +0x50 species id +0x54 creature id  +0x5C hunger (0 = full)  +0x76 maturity level within the stage
 SAVE_NAME = "SM2000US.USR"
@@ -295,7 +296,7 @@ def tidy_card(card: Path, temp: float | None = None, air: float | None = None, f
     if air is not None:
         struct.pack_into("<f", data, HEADER + 0x1A4, air)
     if fed:
-        for n in range(1, min(data[HEADER + WATER_COUNT], WATER_SLOTS)):
+        for n in range(min(data[HEADER + WATER_COUNT], WATER_SLOTS)):
             struct.pack_into("<I", data, HEADER + WATER_RECORDS + n * RECORD_SIZE + 0x5C, 0)
     length = HEADER + struct.unpack_from("<I", data, 0x48)[0]
     data[0x46:0x48] = b"\0\0"

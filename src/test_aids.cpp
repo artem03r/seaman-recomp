@@ -49,6 +49,7 @@ struct Creature {
 constexpr std::uint32_t kVtableLo = 0x8C129000u, kVtableHi = 0x8C12C000u;
 constexpr std::uint32_t kSpeciesLo = 0x8C1304A8u, kSpeciesHi = 0x8C132000u;
 constexpr std::uint32_t kHeapLo = 0x8C400000u, kHeapHi = 0x8D000000u;
+constexpr std::uint32_t kObjectSize = 0x4F8u;  // the last field known to be used is at +0x4F4
 
 std::vector<std::uint64_t> g_dump_frames;
 std::vector<Poke> g_env_pokes, g_env_creature_pokes, g_pokes, g_creature_pokes, g_watch, g_creature_watch;
@@ -127,14 +128,20 @@ bool is_creature(M& m, std::uint32_t addr) {
     const std::uint32_t species = m.read32(addr + 0x180);
     if (species < kSpeciesLo || species >= kSpeciesHi)
         return false;
-    const std::uint8_t c = m.read8(addr + 0xC);
-    return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z');
+    // A real name is at least four letters; a single stray letter is a pointer that happens to
+    // look like one.
+    for (std::uint32_t i = 0; i < 4; ++i) {
+        const std::uint8_t c = m.read8(addr + 0xC + i);
+        if (!((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')))
+            return false;
+    }
+    return true;
 }
 
 template <typename M>
 void find_creatures(M& m) {
     g_creatures.clear();
-    for (std::uint32_t a = kHeapLo; a + 0x300 < kHeapHi && g_creatures.size() < 64; a += 4) {
+    for (std::uint32_t a = kHeapLo; a + kObjectSize < kHeapHi && g_creatures.size() < 64; a += 4) {
         if (!is_creature(m, a))
             continue;
         Creature c{a, {}};
@@ -145,6 +152,7 @@ void find_creatures(M& m) {
             c.name[i] = static_cast<char>(ch);
         }
         g_creatures.push_back(c);
+        a += kObjectSize - 4;  // objects do not overlap: nothing inside this one is a creature
     }
 }
 

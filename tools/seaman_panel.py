@@ -8,7 +8,7 @@ switch tank cheats on and off while the game runs, so a play session can be spen
 Seaman instead of minding the heater.
 
   Play            start (or restart) the game one minute after the last session ended
-  Next day        the same, 24 hours later: close the game, open it again on the next day
+  Next day        close the game and open it again at 10:00 the next day on the tank's clock
   Start over from replace the playtest card with a card from the save library (tools/savelab.py)
                   or a blank one; the card it replaces is kept in backups/
 
@@ -40,6 +40,13 @@ CHEATS = HOME / "cheats.txt"
 STATUS = HOME / "cheats.txt.status"
 LOG = HOME / "run.log"
 DAY = 86400
+WAKE_HOUR = 10  # console time of day that Next day and a freshly loaded card start at
+
+
+def next_morning(clock: int, same_day_ok: bool) -> int:
+    """The next WAKE_HOUR o'clock on the console clock: today's if allowed and still ahead."""
+    today = clock // DAY * DAY + WAKE_HOUR * 3600
+    return today if same_day_ok and today > clock else today + DAY
 SKIP_TITLE = "start@1300,start@1500"
 BLANK = "(blank card: new game)"
 
@@ -146,8 +153,11 @@ class Panel:
 
         over = ttk.LabelFrame(r, text="Start over from")
         over.grid(row=5, column=0, columnspan=3, sticky="we", **pad)
-        names = [BLANK] + [n for n in savelab.load_recipes() if (savelab.stage_dir(n) / "card.vmu").exists()]
-        first = "mushroomers" if "mushroomers" in names else names[-1]
+        made = [n for n in savelab.load_recipes() if (savelab.stage_dir(n) / "card.vmu").exists()]
+        # cards that did not come from a recipe (for example a real player's save put in cards/real-*)
+        extra = sorted(d.name for d in (savelab.LAB / "cards").glob("real-*") if (d / "meta.json").exists())
+        names = [BLANK] + extra + made
+        first = extra[0] if extra else "mushroomers" if "mushroomers" in names else names[-1]
         self.stage = tk.StringVar(value=self.state.get("card") or first)
         ttk.Combobox(over, textvariable=self.stage, values=names, width=30, state="readonly"
                      ).grid(row=0, column=0, padx=6, pady=4)
@@ -221,7 +231,12 @@ class Panel:
         if not CARD.exists() and self.stage.get() != BLANK:
             self.load_stage(ask=False)
         base = self.state["clock"]
-        target = savelab.host_console_now() if base is None else base + 60 + ahead
+        if base is None:
+            target = savelab.host_console_now()
+        elif ahead:
+            target = next_morning(base, same_day_ok=False)
+        else:
+            target = base + 60
         if ahead and base is not None:
             self.state["day"] += 1
         args = savelab.base_args(HOME) + ["--window", "--rtc-offset", str(target - savelab.host_console_now()),
@@ -287,7 +302,8 @@ class Panel:
         else:
             meta = json.loads((savelab.stage_dir(name) / "meta.json").read_text(encoding="utf-8"))
             shutil.copyfile(savelab.stage_dir(name) / "card.vmu", CARD)
-            self.state["clock"] = meta["rtc_end"]
+            # the library cards were saved around midnight: start the first session in the morning
+            self.state["clock"] = next_morning(meta["rtc_end"], same_day_ok=True) - 60
         self.state["day"] = 1
         self.state["card"] = name
         self.save()
