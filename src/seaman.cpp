@@ -13,6 +13,10 @@
 #include "dreamcomp/hook.h"
 #include "dreamcomp/port.h"
 
+#ifdef SEAMAN_DEV_TEST_AIDS
+#include "test_aids.h"
+#endif
+
 namespace {
 
 // Verified Ninja Ver 01100107 _nj_screen_ aspect globals in Seaman (USA, MK-51048 V1.001):
@@ -47,12 +51,18 @@ void apply_widescreen(dream::System& sys, float aspect) {
 
 void on_port_start(dream::System&, dreamcomp::Settings&) {
     g_storage_matrix_ttl.store(0, std::memory_order_relaxed);
+#ifdef SEAMAN_DEV_TEST_AIDS
+    seaman::test_aids::parse();
+#endif
 }
 
-void on_port_vblank(dream::System&, dreamcomp::Settings&) {
+void on_port_vblank([[maybe_unused]] dream::System& sys, dreamcomp::Settings&) {
     int ttl = g_storage_matrix_ttl.load(std::memory_order_relaxed);
     if (ttl > 0)
         g_storage_matrix_ttl.store(ttl - 1, std::memory_order_relaxed);
+#ifdef SEAMAN_DEV_TEST_AIDS
+    seaman::test_aids::run(sys);
+#endif
 }
 
 // Seaman controls (verified from official manual + live tank/Storage Matrix tests):
