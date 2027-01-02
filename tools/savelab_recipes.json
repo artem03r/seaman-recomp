@@ -1,0 +1,171 @@
+{
+  "stages": {
+    "new-habitat": {
+      "desc": "Blank card -> habitat created, stopped at the first Press Start screen",
+      "rtc_seed": 1591660800,
+      "frames": 2000,
+      "press": "left@1100,a@1160",
+      "shots": [
+        1500
+      ]
+    },
+    "tank-lit": {
+      "desc": "Day 1: empty tank, light on, session saved",
+      "parent": "new-habitat",
+      "frames": 10600,
+      "press": "start@1300,start@1500,start@7600,left@8400,up@8500,up@8560,start@8900,left@9100,a@9200",
+      "shots": [
+        8800,
+        10400
+      ]
+    },
+    "mushroomers": {
+      "desc": "Day 1: egg dropped in a warm, aerated tank and hatched into Mushroomers; session saved",
+      "parent": "tank-lit",
+      "cheats": "temp=19.5,air=90",
+      "frames": 27500,
+      "press": "start@1300,start@1500,lt@2100,sl@2300:60,su@2300:26,x@2420:500,rt@2450:470,lt@2520,sr@2580:60,sd@2580:45,start@25600,left@25800,a@25900",
+      "shots": [
+        2420,
+        2720,
+        8000,
+        16000,
+        22000,
+        25200,
+        27000
+      ]
+    },
+    "stage-egg": {
+      "desc": "Lit tank with an unhatched egg written into the habitat file",
+      "parent": "tank-lit",
+      "inject": [
+        "egg"
+      ]
+    },
+    "stage-mushroomer": {
+      "desc": "Lit tank with one Mushroomer written into the habitat file",
+      "parent": "tank-lit",
+      "inject": [
+        "mushroomer"
+      ]
+    },
+    "stage-babygill": {
+      "desc": "Lit tank with one baby Gillman written into the habitat file",
+      "parent": "tank-lit",
+      "inject": [
+        "babygill"
+      ]
+    },
+    "stage-gillman": {
+      "desc": "Lit tank with one adult Gillman written into the habitat file",
+      "parent": "tank-lit",
+      "inject": [
+        "gillman"
+      ]
+    },
+    "stage-podfish": {
+      "desc": "Lit tank with one Podfish written into the habitat file",
+      "parent": "tank-lit",
+      "inject": [
+        "podfish"
+      ]
+    },
+    "stage-tadman": {
+      "desc": "Lit tank with one Tadman written into the habitat file",
+      "parent": "tank-lit",
+      "inject": [
+        "tadman"
+      ]
+    },
+    "stage-frogman": {
+      "desc": "Lit tank with one Frogman written into the habitat file",
+      "parent": "tank-lit",
+      "inject": [
+        "frogman"
+      ]
+    }
+  },
+  "cheats": {
+    "temp": {
+      "addr": "8C29AB80",
+      "type": "f32",
+      "default": "19.5",
+      "desc": "water temperature shown on the HEATER panel, held every frame",
+      "label": "Hold water temperature"
+    },
+    "air": {
+      "addr": "8C29ABCC",
+      "type": "f32",
+      "default": "90",
+      "desc": "oxygen level shown on the AIR panel, held every frame",
+      "label": "Hold air level"
+    },
+    "fed": {
+      "addr": "208",
+      "type": "u32",
+      "default": "0",
+      "per_creature": true,
+      "editable": false,
+      "label": "Keep creatures fed",
+      "show": "hunger",
+      "desc": "hunger counter of every live creature (object +0x208): 0 is a full stomach, it counts up to the stomach size"
+    }
+  },
+  "situation_prefix": "start@1300,start@1500",
+  "situation_shots": [
+    2600,
+    3200,
+    3600,
+    4200,
+    5000,
+    6000,
+    7000,
+    8000,
+    8700
+  ],
+  "situations": {
+    "care": {
+      "cheats": "temp=19.5,air=90,fed"
+    },
+    "next-day": {
+      "cheats": "temp=19.5,air=90,fed",
+      "hours": 24
+    },
+    "neglect-3-days": {
+      "hours": 72
+    },
+    "tap-glass": {
+      "cheats": "temp=19.5,air=90,fed",
+      "press": "every(rt,3000,8000,60)"
+    },
+    "views": {
+      "cheats": "temp=19.5,air=90,fed",
+      "press": "lt@3000:250,rt@3000:250,y@3500:300,a@4100:200,up@4600,left@4700,right@4800,down@4900,b@5200,su@5400:60,sr@5600:60"
+    },
+    "grab": {
+      "cheats": "temp=19.5,air=90,fed",
+      "press": "sr@2700:20,sd@2700:25,x@3000:400,rt@3030:370,x@4000:400,rt@4030:370,x@5000:400,rt@5030:370"
+    },
+    "feed": {
+      "cheats": "temp=19.5,air=90,fed",
+      "press": "lt@3000,sl@3200:32,su@3200:26,x@3320:500,rt@3350:470,lt@3420,sd@3480:45"
+    },
+    "cold-low-air": {
+      "cheats": "temp=8,air=20"
+    },
+    "aspect-4x3": {
+      "cheats": "temp=19.5,air=90,fed",
+      "press": "lt@3000:250,rt@3000:250",
+      "extra": "--aspect 4:3"
+    },
+    "aspect-21x9": {
+      "cheats": "temp=19.5,air=90,fed",
+      "press": "lt@3000:250,rt@3000:250",
+      "extra": "--aspect 21:9"
+    },
+    "end-session-save": {
+      "cheats": "temp=19.5,air=90,fed",
+      "press": "start@6000,left@6200,a@6300"
+    }
+  }
+}
