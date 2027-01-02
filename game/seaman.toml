@@ -119,6 +119,15 @@ extra = [
   0x0C0FD3F4,
   0x0C0FF47C,
   0x0C108760,
+  # Reached in long sessions with the microphone on (speech recogniser callback)
+  0x0C01E904,
+  # Reached when the Gillman pushes the rock to drain the tank (ROCK_PUSH, after the quiz)
+  0x0C07D31C,
+  0x0C07D338,
+  # Reached every session once the Frogmen are on land (160+ times per session)
+  0x0C04CD8C,
+  # Reached twice in the ending session (Frogmen jump out, FAREWELL / PARTING, jungle scene)
+  0x0C0217F0,
 ]
 
 # Metrowerks CodeWarrior __ptmf_scall (0x8C0101BC..0x8C0101D2) has literal 0x0000 in the
