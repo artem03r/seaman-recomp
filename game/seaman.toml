@@ -128,6 +128,15 @@ extra = [
   0x0C04CD8C,
   # Reached twice in the ending session (Frogmen jump out, FAREWELL / PARTING, jungle scene)
   0x0C0217F0,
+  # Static sweep for jump-table targets that sit inside an already discovered function (the
+  # pointer scan skips those). Not yet seen at run time.
+  # Absolute table 0x0C068EE4 (cases 1 and 2; case 0 is 0x0C068EFC above)
+  0x0C068FB8,
+  0x0C069076,
+  # Absolute table 0x0C0B0F6C (case 6; cases 5 and 8 are 0x0C0B152C / 0x0C0B1808 above)
+  0x0C0B1610,
+  # Word-offset table 0x0C1FCBAC for the braf at 0x0C1FCB98 (case 18, first instruction after the table)
+  0x0C1FCBD6,
 ]
 
 # Metrowerks CodeWarrior __ptmf_scall (0x8C0101BC..0x8C0101D2) has literal 0x0000 in the
