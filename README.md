@@ -1,3 +1,5 @@
+**[Visit the Seaman game page](https://artem03r.github.io/seaman.html)**
+
 # Seaman Recompiled
 
 [![Get it on RecompLauncher](docs/screenshots/recomplauncher-badge.svg)](https://recomplauncher.com/)
@@ -130,8 +132,10 @@ AI-assisted coding tools were used during development. The project uses automate
 
 Source code is licensed under the **GNU General Public License v2.0** — see [LICENSE](LICENSE). Third-party components retain their own licenses. This is an unofficial fan project and is unaffiliated with Vivarium or SEGA.
 
-## My other Dreamcast PC Recompilation projects
+## My other PC Recompilation projects
 
+- **All Ports Showcase** — https://artem03r.github.io/
+- **Berserk: Millennium Falcon (PS2 Recomp)** — https://github.com/artem03r/berserk-ps2-recomp
 - **Spawn: In the Demon's Hand Recompiled** — https://github.com/artem03r/spawn-demon-recomp
 - **Jet Grind Radio Recompiled** — https://github.com/artem03r/jgr-recomp
 - **Sword of the Berserk: Guts' Rage Recompiled** — https://github.com/artem03r/berserk-recomp
